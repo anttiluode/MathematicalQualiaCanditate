@@ -1,0 +1,418 @@
+{
+  "description": "Hand-wired synthetic mechanism check; not learned binding or evidence of qualia. No matched-budget performance claim.",
+  "binding": {
+    "independent": {
+      "1": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "4": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "8": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "uniform": {
+      "1": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "4": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "8": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "structured": {
+      "1": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "correct_components": 8,
+        "total_components": 8,
+        "scene_distance": 0.16467067934768587,
+        "readout_A": [
+          0.05821987701467212,
+          0.05821987701467212,
+          -0.05821987701467212,
+          -0.05821987701467212
+        ],
+        "readout_B": [
+          0.05821987701467212,
+          -0.05821987701467212,
+          -0.05821987701467212,
+          0.05821987701467212
+        ]
+      },
+      "4": {
+        "correct_components": 8,
+        "total_components": 8,
+        "scene_distance": 0.36218335588572675,
+        "readout_A": [
+          0.12805115348984902,
+          0.12805115348984902,
+          -0.12805115348984902,
+          -0.12805115348984902
+        ],
+        "readout_B": [
+          0.12805115348984902,
+          -0.12805115348984902,
+          -0.12805115348984902,
+          0.12805115348984902
+        ]
+      },
+      "8": {
+        "correct_components": 8,
+        "total_components": 8,
+        "scene_distance": 0.45294118055961763,
+        "readout_A": [
+          0.16013889012617305,
+          0.16013889012617305,
+          -0.160138890126173,
+          -0.160138890126173
+        ],
+        "readout_B": [
+          0.16013889012617305,
+          -0.16013889012617305,
+          -0.160138890126173,
+          0.160138890126173
+        ]
+      }
+    },
+    "shuffled": {
+      "1": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "correct_components": 4,
+        "total_components": 8,
+        "scene_distance": 0.16467067934768587,
+        "readout_A": [
+          0.05821987701467212,
+          -0.05821987701467212,
+          -0.05821987701467212,
+          0.05821987701467212
+        ],
+        "readout_B": [
+          0.05821987701467212,
+          0.05821987701467212,
+          -0.05821987701467212,
+          -0.05821987701467212
+        ]
+      },
+      "4": {
+        "correct_components": 4,
+        "total_components": 8,
+        "scene_distance": 0.36218335588572675,
+        "readout_A": [
+          0.12805115348984902,
+          -0.12805115348984902,
+          -0.12805115348984902,
+          0.12805115348984902
+        ],
+        "readout_B": [
+          0.12805115348984902,
+          0.12805115348984902,
+          -0.12805115348984902,
+          -0.12805115348984902
+        ]
+      },
+      "8": {
+        "correct_components": 4,
+        "total_components": 8,
+        "scene_distance": 0.4529411805596176,
+        "readout_A": [
+          0.160138890126173,
+          -0.160138890126173,
+          -0.160138890126173,
+          0.160138890126173
+        ],
+        "readout_B": [
+          0.160138890126173,
+          0.160138890126173,
+          -0.160138890126173,
+          -0.160138890126173
+        ]
+      }
+    },
+    "fatigue": {
+      "1": {
+        "correct_components": 0,
+        "total_components": 8,
+        "scene_distance": 0,
+        "readout_A": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "readout_B": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "correct_components": 8,
+        "total_components": 8,
+        "scene_distance": 0.16431938174958785,
+        "readout_A": [
+          0.058095674557757285,
+          0.058095674557757285,
+          -0.058095674557757285,
+          -0.058095674557757285
+        ],
+        "readout_B": [
+          0.058095674557757285,
+          -0.058095674557757285,
+          -0.058095674557757285,
+          0.058095674557757285
+        ]
+      },
+      "4": {
+        "correct_components": 8,
+        "total_components": 8,
+        "scene_distance": 0.3598237222648932,
+        "readout_A": [
+          0.12721689702264544,
+          0.12721689702264544,
+          -0.1272168970226454,
+          -0.1272168970226454
+        ],
+        "readout_B": [
+          0.12721689702264544,
+          -0.12721689702264544,
+          -0.1272168970226454,
+          0.1272168970226454
+        ]
+      },
+      "8": {
+        "correct_components": 8,
+        "total_components": 8,
+        "scene_distance": 0.4422122298245218,
+        "readout_A": [
+          0.1563456332162717,
+          0.1563456332162717,
+          -0.15634563321627165,
+          -0.15634563321627165
+        ],
+        "readout_B": [
+          0.1563456332162717,
+          -0.1563456332162717,
+          -0.15634563321627165,
+          0.15634563321627165
+        ]
+      }
+    }
+  },
+  "response": {
+    "1": {
+      "readout_gain": 0,
+      "cut_readout_gain": 0,
+      "source_return_contrast": -0.41997374962787215,
+      "cut_baseline_readout_distance": 0
+    },
+    "2": {
+      "readout_gain": 0.05933519406799072,
+      "cut_readout_gain": 0.05933519406799072,
+      "source_return_contrast": -0.6042302023569923,
+      "cut_baseline_readout_distance": 0
+    },
+    "4": {
+      "readout_gain": 0.12987635003505738,
+      "cut_readout_gain": 0.19167898632868194,
+      "source_return_contrast": -0.75693476002891,
+      "cut_baseline_readout_distance": 0.017211097070281456
+    },
+    "8": {
+      "readout_gain": 0.1626883052137682,
+      "cut_readout_gain": 0.36053385823847034,
+      "source_return_contrast": -0.8245052710896872,
+      "cut_baseline_readout_distance": 0.06566323174215549
+    }
+  },
+  "history": {
+    "initial_readout_distance": 0,
+    "initial_concept_distance": 0,
+    "future_readout_distance": 0.14241549545953736
+  },
+  "sensitivity_by_mode": {
+    "independent": {
+      "cross_fraction": 0,
+      "absolute_cross_squared": 0
+    },
+    "uniform": {
+      "cross_fraction": 0.1776424265532623,
+      "absolute_cross_squared": 1.1767550065122148
+    },
+    "structured": {
+      "cross_fraction": 0.3025939399015668,
+      "absolute_cross_squared": 2.3409043470458353
+    },
+    "shuffled": {
+      "cross_fraction": 0.30226242065623754,
+      "absolute_cross_squared": 2.340580821050667
+    },
+    "fatigue": {
+      "cross_fraction": 0.3017052516732089,
+      "absolute_cross_squared": 2.331220863048366
+    }
+  },
+  "full_jacobian_chain_max_error": 5.369055521839278e-12,
+  "tests": {
+    "structured_binding": true,
+    "no_one_step_relay": true,
+    "shuffled_binding_worse": true,
+    "same_visible_state_different_future": true,
+    "full_jacobian_chain": true,
+    "independent_cross_zero": true
+  },
+  "pass": true
+}
