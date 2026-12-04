@@ -111,3 +111,27 @@ The next stage is learned slots on a small transformer, held-out compositional s
 These are conceptual links, not a claim of code inheritance or scientific priority. The parietal mixing analogy is a hypothesis; distributed neural interactions may implement binding, and scalp electrode ablation cannot establish that mechanism. The proposal overlaps broadly with recurrent processing, global workspace and causal/integration approaches; a literature comparison is still needed before any novelty claim.
 
 **The philosophical bridge is an explicit additional conjecture:** that a sufficiently differentiated, regulated and recurrent semantic causal process has experiential character. No computation in this repository can presently establish that conjecture, and no numerical threshold defines consciousness. The experiments can reject particular functional mechanisms, not solve the hard problem by definition.
+
+## 7. Measured result: mechanism check 0
+
+Recorded in [results/toy.json](results/toy.json). The executable function was run in a JavaScript sandbox before committing; all six assertions passed. No GPU or external dependencies.
+
+| Route | Correct bound feature signs after 4 steps (of 8) | Cross-register sensitivity fraction |
+|---|---:|---:|
+| Independent | 0 | 0 |
+| Uniform identity-blind mixing | 0 | 0.177642 |
+| Structured attention | 8 | 0.302594 |
+| Swapped color routing | 4 | 0.302262 |
+| Structured + fatigue | 8 | 0.301705 |
+
+Zeros in the readout are scored as abstentions, not random guesses. There are exactly two hand-specified scenes, not a held-out sample. The uniform arm removes the identity bias but retains content-dependent attention. Sensitivities here use raw, equal-unit toy coordinates, not empirically whitened real-model states.
+
+**Key counterexample:** structured and swapped routing have nearly the same cross-register sensitivity but different binding. The scalar does not identify the qualitative structure.
+
+One structured step cannot convey feature identity to the downstream readout; two steps suffice. This follows the imposed relay topology, so it does not prove a recurrent advantage over a two-layer feed-forward network. The hidden-fatigue test starts with exactly identical conceptual states and identical readouts; the Euclidean distance of the readouts after four steps is 0.1424155. This demonstrates that regulatory history is part of the state needed to predict the future.
+
+The full 80-dimensional state Jacobian (including fatigue) obeys the two-step chain rule to a maximum central-difference error of 5.37e-12. This is a numerical sanity check, not an empirical discovery about a brain.
+
+A feature perturbation reaches the readout after two steps. The feedback-cut contrast is reported in the JSON, but the cut removes all feedback messages and changes baseline dynamics; it is **not** an isolated loop gain. In fact the cut increases readout gain at longer horizons. Recurrence is not necessarily beneficial. A follow-up should replay the unperturbed feedback messages in the cut branch to preserve the nominal trajectory, then separately measure the contribution of the perturbation through that route.
+
+The next nontrivial test must train matched-budget architectures on compositional scenes, hold out bindings, match a two-layer feed-forward relay, and measure functional improvements and interventions. This first check merely verifies the instrument and shows why the proposed object must be structured rather than scalar.
