@@ -1,5 +1,7 @@
 # Mathematical Qualia Candidate
 
+**[Open the silent workspace browser lab](https://anttiluode.github.io/MathematicalQualiaCanditate/)** (GitHub Pages must be enabled; see section 8). The original mathematical work and toy are preserved below.
+
 **4 December 2026 · Research hypothesis, not a consciousness claim**
 
 A concept is not an experience. A collection of concepts is not yet a unified experience. The candidate proposed here is a **persistent, differentiated, context-sensitive network of causal interactions between conceptual states**. Its content can be similar across intelligences even when its dynamics differ.
@@ -135,3 +137,30 @@ The full 80-dimensional state Jacobian (including fatigue) obeys the two-step ch
 A feature perturbation reaches the readout after two steps. The feedback-cut contrast is reported in the JSON, but the cut removes all feedback messages and changes baseline dynamics; it is **not** an isolated loop gain. In fact the cut increases readout gain at longer horizons. Recurrence is not necessarily beneficial. A follow-up should replay the unperturbed feedback messages in the cut branch to preserve the nominal trajectory, then separately measure the contribution of the perturbation through that route.
 
 The next nontrivial test must train matched-budget architectures on compositional scenes, hold out bindings, match a two-layer feed-forward relay, and measure functional improvements and interventions. This first check merely verifies the instrument and shows why the proposed object must be structured rather than scalar.
+
+## 8. Real transformer: the silent workspace browser lab
+
+[Open the lab](https://anttiluode.github.io/MathematicalQualiaCanditate/) · [source](index.html)
+
+The browser loads the real pretrained [15M TinyStories Llama checkpoint](https://huggingface.co/karpathy/tinyllamas) (~61 MB float32) and the llama2.c tokenizer. The model was chosen for transparent direct access to every transformer block, not instruction-following ability. It is a small story completion model, not Qwen, and not a chat model. Everything runs in a local CPU Web Worker.
+
+The ordinary prefill produces a register per input token. The first a blocks initialize the workspace. An editable band of blocks [a,b) is then repeatedly evaluated on that same fixed set of token registers:
+
+    X(t+1) = (1-leak) * ((1-alpha)*X(t) + alpha*B(X(t), D(t))) + leak*X(0)
+    D(t+1) = .85*D(t) + .15*A_last(t)
+
+The optional fatigue bias is subtracted from the actual attention scores. D uses the last block's head-averaged attention as its summary, shared throughout the band. The normal causal mask is the default. Opening it makes earlier positions responsive to later ones, but is out of the training distribution. The suffix is evaluated only as a readout, not fed into the recurrence. No token is generated during silent ticks. This is tied-band recurrent execution of the frozen transformer, not a recurrent model trained to reason.
+
+**First test.** Initialize the prompt. Tick once with causal mask, alpha=1, leak=0 and gain=0. The logit RMS difference from the normal full forward pass should be zero (up to numerical precision). Then repeat, enable bidirectional mixing, and try damping/anchoring and fatigue. Inspect the actual hidden activation heatmap, attention routing, drift, step change, and next-token probabilities. Changing hidden states is not evidence that reasoning improves.
+
+**Sol's double intervention.** Choose two distinct token positions, attenuate each native state by 20% individually and jointly, and evaluate all four branches from identical regulatory states, with the original anchor held fixed. The UI records RMS of F11-F10-F01+F00 on the output logits and on each latent register, the individual effects, and the largest signed vocabulary interactions. This is a finite perturbation, not an exact Hessian, and non-additivity is expected in a nonlinear network. To establish semantic interaction, compare matched meaningful and shuffled perturbations and held-out examples; these are not yet automated. The memory and sound presets are text, not an actual acoustic encoder or separate semantic memory module. Porting the PlatonicSense bridge is future work.
+
+The optional readout generates the first token from the present workspace, then uses ordinary greedy text continuation. It does not update the workspace, and is not persistent latent chat. Auto-run stops at 100 ticks; pause and export the trace. All tick settings are recorded.
+
+**Deployment:** if the Pages URL is not yet live, open [Settings → Pages](https://github.com/anttiluode/MathematicalQualiaCanditate/settings/pages), set Source to GitHub Actions, and rerun the deployment workflow under Actions. The GitHub connector cannot enable Pages itself. Alternatively clone the repo and run:
+
+    python -m http.server 8000
+
+Then open http://localhost:8000. If downloading weights in the browser fails, select both local files using the page's offline-file controls.
+
+**Validation status:** the engine's first four synthetic-weight checks were actually executed in a JS sandbox: single pass equivalence, causal prefix isolation, bidirectional response, second-tick change. The repository test adds zero-update and full-anchor controls plus HTML syntax validation; the Pages workflow runs all checks. No real-weight inference or browser end-to-end test has been performed by the author in this environment (no access to the checkpoint download). The first real model run is explicitly not a recorded experimental result.
