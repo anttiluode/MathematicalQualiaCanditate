@@ -14,14 +14,14 @@ async function fetchBuf(url,label){
 }
 function score(z){return Engine.top(z,10).map(x=>({...x,word:tok.piece(x.id)}))}
 function rmsArray(a){return Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length)}
-function snapshot(prev){
+function snapshot(prev,stepOptions=null){
  const z=Engine.read(m,s);
  if(!z.every(Number.isFinite)||!s.X.every(x=>x.every(Number.isFinite)))throw Error("Non-finite latent state; reset with lower gain / more anchor");
- const stat={tick:s.t,...Engine.metrics(m,s,prev),logitShift:Engine.distance(z,baseline),top:score(z)};
+ const stat={tick:s.t,stepOptions,...Engine.metrics(m,s,prev),logitShift:Engine.distance(z,baseline),top:score(z)};
  trace.push(stat);send("state",{stat,trace:trace.slice(-150),attention:s.A.map(a=>Array.from(a)),fatigue:s.D.map(a=>Array.from(a)),tokens:ids.map(i=>tok.piece(i)),heat:s.X.map(x=>Array.from(x.slice(0,32))),baseline:score(baseline),config});
 }
 function options(o){return {full:!!o.full,gain:Math.min(8,Math.max(0,+o.gain||0)),alpha:Math.min(1,Math.max(0,+o.alpha||0)),leak:Math.min(1,Math.max(0,+o.leak||0))}}
-function tick(o){let prev=s;s=Engine.tick(m,s,options(o));snapshot(prev)}
+function tick(o){let prev=s;const used=options(o);s=Engine.tick(m,s,used);snapshot(prev,used)}
 function setPrompt(p,start,end){
  ids=tok.encode(p);if(ids.length>Math.min(48,m.S-1))throw Error("Prompt exceeds 48 tokens; shorten it");if(ids.length<2)throw Error("Enter a nonempty prompt");
  start=Math.max(0,Math.min(m.L-1,start|0));end=Math.max(start+1,Math.min(m.L,end|0));
