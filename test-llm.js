@@ -12,3 +12,8 @@ assert.ok(e.distance(e.tick(m,a,o).X[2],a.X[2])>0);
 assert.deepEqual(e.tick(m,a,{...o,alpha:0}).X,a.X);
 assert.deepEqual(e.tick(m,a,{...o,leak:1}).X,a.anchor);
 console.log("Six synthetic-weight engine checks passed.");
+
+const fs=require("node:fs"),vm=require("node:vm");
+const html=fs.readFileSync("index.html","utf8");
+const scripts=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g));
+assert.equal(scripts.length,1);new vm.Script(scripts[0][1]);console.log("Site script syntax checked.");
